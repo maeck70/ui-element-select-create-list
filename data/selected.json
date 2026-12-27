@@ -1,0 +1,21 @@
+{
+  "BMW": [
+    "1-Series",
+    "2-Series",
+    "3-Series",
+    "4-Series",
+    "i3",
+    "i4 M50",
+    "iX",
+    "XM"
+  ],
+  "Ford": [
+    "Escape",
+    "Fiesta"
+  ],
+  "Toyota": [
+    "Crown",
+    "Highlander",
+    "Land Cruiser"
+  ]
+}

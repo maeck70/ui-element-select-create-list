@@ -1,0 +1,49 @@
+{
+  "BMW": [
+    "1-Series",
+    "2-Series",
+    "3-Series",
+    "4-Series",
+    "5-Series",
+    "7-Series",
+    "i3",
+    "i4",
+    "i4 M50",
+    "iX",
+    "M3",
+    "M4",
+    "X3",
+    "X5",
+    "XM",
+    "Z4"
+  ],
+  "Ford": [
+    "Bronco",
+    "Edge",
+    "Escape",
+    "Explorer",
+    "F-150",
+    "Fiesta",
+    "Focus",
+    "Maverick",
+    "Mustang",
+    "Mustang Mach-E",
+    "Ranger",
+    "Transit"
+  ],
+  "Toyota": [
+    "4Runner",
+    "Camry",
+    "Corolla",
+    "Crown",
+    "GR86",
+    "Highlander",
+    "Land Cruiser",
+    "Prius",
+    "RAV4",
+    "Sienna",
+    "Supra",
+    "Tacoma",
+    "Yaris"
+  ]
+}

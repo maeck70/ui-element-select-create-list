@@ -1,0 +1,167 @@
+package selectcreatelist
+
+import (
+	"encoding/json"
+	"strings"
+)
+
+// Props configures an instance of the SelectCreateList component.
+type Props struct {
+	ID                    string
+	Selected              []string
+	Available             []string
+	AddURL                string
+	SelectURL             string
+	RemoveURL             string
+	CreatePlaceholder     string
+	SelectPlaceholder     string
+	EmptyListMessage      string
+	EmptyAvailableMessage string
+	Notice                string
+	FieldName             string
+
+	// Optional master-detail selection behavior when clicking an item in the list.
+	ActiveItem      string
+	ItemClickURL    func(item string) string
+	ItemClickTarget string
+	ItemClickSwap   string
+	ItemClickPush   bool
+}
+
+func withDefaults(p Props) Props {
+	if p.ID == "" {
+		p.ID = "select-create-list"
+	}
+	if p.FieldName == "" {
+		p.FieldName = "value"
+	}
+	if p.CreatePlaceholder == "" {
+		p.CreatePlaceholder = "Add new item..."
+	}
+	if p.SelectPlaceholder == "" {
+		p.SelectPlaceholder = "Select an item..."
+	}
+	if p.EmptyListMessage == "" {
+		p.EmptyListMessage = "No items selected"
+	}
+	if p.EmptyAvailableMessage == "" {
+		p.EmptyAvailableMessage = "All items selected"
+	}
+	if p.ItemClickSwap == "" {
+		p.ItemClickSwap = "outerHTML"
+	}
+	return p
+}
+
+func encodeVal(field, value string) string {
+	b, err := json.Marshal(map[string]string{field: value})
+	if err != nil {
+		return "{}"
+	}
+	return string(b)
+}
+
+func isActive(item, active string) bool {
+	return active != "" && strings.EqualFold(item, active)
+}
+
+func pushURLAttr(push bool) string {
+	if push {
+		return "true"
+	}
+	return "false"
+}
+
+templ SelectCreateList(rawProps Props) {
+	{{ p := withDefaults(rawProps) }}
+	<div id={ p.ID } class="scl" data-scl-root>
+		<form
+			class="scl__create"
+			hx-post={ p.AddURL }
+			hx-target="closest [data-scl-root]"
+			hx-swap="outerHTML"
+		>
+			<input
+				type="text"
+				name={ p.FieldName }
+				class="scl__input"
+				placeholder={ p.CreatePlaceholder }
+				autocomplete="off"
+				aria-label={ p.CreatePlaceholder }
+			/>
+			<button
+				type="submit"
+				class="scl__add-btn"
+				title="Add item"
+				aria-label="Add item"
+			>
+				+
+			</button>
+		</form>
+
+		if p.Notice != "" {
+			<output class="scl__notice" role="status" aria-live="polite">{ p.Notice }</output>
+		}
+
+		<select
+			name={ p.FieldName }
+			class="scl__select"
+			aria-label={ p.SelectPlaceholder }
+			disabled?={ len(p.Available) == 0 }
+			hx-post={ p.SelectURL }
+			hx-trigger="change"
+			hx-target="closest [data-scl-root]"
+			hx-swap="outerHTML"
+		>
+			if len(p.Available) == 0 {
+				<option value="" selected disabled>{ p.EmptyAvailableMessage }</option>
+			} else {
+				<option value="" selected disabled>{ p.SelectPlaceholder }</option>
+				for _, item := range p.Available {
+					<option value={ item }>{ item }</option>
+				}
+			}
+		</select>
+
+		<div class="scl__list-box">
+			if len(p.Selected) == 0 {
+				<div class="scl__empty">{ p.EmptyListMessage }</div>
+			} else {
+				<ul class="scl__list" aria-label="Selected items">
+					for _, item := range p.Selected {
+						{{ active := isActive(item, p.ActiveItem) }}
+						<li class={ "scl__item", templ.KV("scl__item--selectable", p.ItemClickURL != nil), templ.KV("scl__item--active", active) }>
+							if p.ItemClickURL != nil {
+								<button
+									type="button"
+									class="scl__item-btn"
+									aria-pressed={ pushURLAttr(active) }
+									hx-get={ p.ItemClickURL(item) }
+									hx-target={ p.ItemClickTarget }
+									hx-swap={ p.ItemClickSwap }
+									hx-push-url={ pushURLAttr(p.ItemClickPush) }
+								>
+									{ item }
+								</button>
+							} else {
+								<span class="scl__item-label">{ item }</span>
+							}
+							<button
+								type="button"
+								class="scl__remove-btn"
+								aria-label={ "Remove " + item }
+								title={ "Remove " + item }
+								hx-delete={ p.RemoveURL }
+								hx-vals={ encodeVal(p.FieldName, item) }
+								hx-target="closest [data-scl-root]"
+								hx-swap="outerHTML"
+							>
+								&times;
+							</button>
+						</li>
+					}
+				</ul>
+			}
+		</div>
+	</div>
+}

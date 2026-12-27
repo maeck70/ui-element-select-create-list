@@ -1,0 +1,102 @@
+package templates
+
+import (
+	"net/url"
+
+	"select-create-list/components/selectcreatelist"
+)
+
+type WorkspaceProps struct {
+	ActiveMake  string
+	ActiveModel string
+	ModelWidget selectcreatelist.Props
+	ColorWidget selectcreatelist.Props
+}
+
+type PageProps struct {
+	Makes      []string
+	ActiveMake string
+	Workspace  WorkspaceProps
+}
+
+func makeOnlyURL(makeName string) string {
+	return "/?make=" + url.QueryEscape(makeName)
+}
+
+templ Workspace(w WorkspaceProps) {
+	<div id="models-workspace" class="workspace">
+		<section class="panel" aria-label={ w.ActiveMake + " models" }>
+			<div class="panel__header">
+				<h2 class="panel__title">{ w.ActiveMake } Models</h2>
+			</div>
+			@selectcreatelist.SelectCreateList(w.ModelWidget)
+		</section>
+
+		if w.ActiveModel != "" {
+			<section id="color-codes-panel" class="panel" aria-label={ w.ActiveModel + " color codes" }>
+				<div class="panel__header">
+					<h2 class="panel__title">{ w.ActiveModel } Color Codes</h2>
+					<button
+						type="button"
+						class="panel__close"
+						title="Close color codes"
+						aria-label="Close color codes"
+						hx-get={ makeOnlyURL(w.ActiveMake) }
+						hx-target="#models-workspace"
+						hx-swap="outerHTML"
+						hx-push-url="true"
+					>
+						&times;
+					</button>
+				</div>
+				@selectcreatelist.SelectCreateList(w.ColorWidget)
+			</section>
+		} else {
+			<div id="color-codes-panel" hidden></div>
+		}
+	</div>
+}
+
+templ CloseColorPanelOOB() {
+	<div id="color-codes-panel" hidden hx-swap-oob="outerHTML"></div>
+}
+
+templ Page(p PageProps) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<title>Car Models — Select / Create List</title>
+			<link rel="stylesheet" href="/static/app.css"/>
+			<link rel="stylesheet" href="/static/selectcreatelist/selectcreatelist.css"/>
+			<script src="/static/htmx.min.js" defer></script>
+		</head>
+		<body>
+			<main class="page">
+				<header class="page__header">
+					<h1 class="page__title">Car Models</h1>
+					<div class="make-picker">
+						<label class="make-picker__label" for="car-make">Car Make</label>
+						<select
+							id="car-make"
+							name="make"
+							hx-get="/"
+							hx-target="#models-workspace"
+							hx-swap="outerHTML"
+							hx-push-url="true"
+						>
+							for _, makeName := range p.Makes {
+								<option value={ makeName } selected?={ makeName == p.ActiveMake }>{ makeName }</option>
+							}
+						</select>
+					</div>
+				</header>
+
+				<div class="page__content">
+					@Workspace(p.Workspace)
+				</div>
+			</main>
+		</body>
+	</html>
+}

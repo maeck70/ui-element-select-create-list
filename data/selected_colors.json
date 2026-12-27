@@ -1,0 +1,34 @@
+{
+  "BMW": {
+    "1-Series": [
+      "300 - Alpine White",
+      "475 - Black Sapphire Metallic",
+      "C31 - Portimao Blue Metallic",
+      "C4P - Brooklyn Grey Metallic"
+    ],
+    "3-Series": [
+      "300 - Alpine White",
+      "475 - Black Sapphire Metallic",
+      "C31 - Portimao Blue Metallic",
+      "C3Z - Tanzanite Blue II Metallic"
+    ],
+    "i4 M50": [
+      "475 - Black Sapphire Metallic",
+      "C31 - Portimao Blue Metallic",
+      "C39 - Dravitgrau Metallic",
+      "C4P - Brooklyn Grey Metallic",
+      "C4W - Skyscraper Grey Metallic"
+    ]
+  },
+  "Ford": {
+    "Escape": [
+      "D4 - Rapid Red Metallic",
+      "G4 - Race Red",
+      "UM - Agate Black Metallic"
+    ],
+    "Fiesta": [
+      "B3 - Atlas Blue Metallic"
+    ]
+  },
+  "Toyota": {}
+}

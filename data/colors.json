@@ -1,0 +1,39 @@
+{
+  "BMW": [
+    "300 - Alpine White",
+    "475 - Black Sapphire Metallic",
+    "A96 - Mineral White Metallic",
+    "B39 - Mineral Grey Metallic",
+    "C1X - Sunset Orange Metallic",
+    "C31 - Portimao Blue Metallic",
+    "C39 - Dravitgrau Metallic",
+    "C3Z - Tanzanite Blue II Metallic",
+    "C4G - Isle of Man Green Metallic",
+    "C4P - Brooklyn Grey Metallic",
+    "C4W - Skyscraper Grey Metallic"
+  ],
+  "Ford": [
+    "AZ - Star White Metallic",
+    "B3 - Atlas Blue Metallic",
+    "D4 - Rapid Red Metallic",
+    "FA - Eruption Green Metallic",
+    "G4 - Race Red",
+    "JS - Iconic Silver Metallic",
+    "KU - Area 51",
+    "M7 - Carbonized Gray Metallic",
+    "UM - Agate Black Metallic",
+    "YZ - Oxford White"
+  ],
+  "Toyota": [
+    "040 - Super White",
+    "089 - Wind Chill Pearl",
+    "1G3 - Magnetic Gray Metallic",
+    "1J9 - Celestial Silver Metallic",
+    "218 - Midnight Black Metallic",
+    "3U5 - Supersonic Red",
+    "4V6 - Quicksand",
+    "6V7 - Army Green",
+    "8W2 - Cavalry Blue",
+    "8X8 - Blueprint"
+  ]
+}

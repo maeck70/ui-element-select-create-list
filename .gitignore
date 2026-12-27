@@ -1,0 +1,34 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/select-create-list
+/ui-element-select-create-list
+
+# Test binary, built with `go test -c`
+*.test
+
+# Code coverage profiles
+*.out
+coverage.*
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Environment files
+.env
+.env.local
+
+# Atomic write temp files
+data/.tmp-*.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
